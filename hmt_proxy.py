@@ -1,12 +1,11 @@
 """
 HMT Restock Radar — Local Server
 ==================================
-Double-click hmt_proxy.bat to start.
-Then open your browser and go to:
+Run python hmt_proxy.py, then open:
 
    http://localhost:8765
 
-That's it. The radar will open and auto-refresh.
+Select Start Tracking in the dashboard to begin scanning.
 """
 
 import sys, os, urllib.parse
@@ -23,7 +22,7 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 
 PORT = 8765
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-HTML_FILE  = os.path.join(SCRIPT_DIR, "HMT_Restock_Radar_CORRECT.html")
+HTML_FILE  = os.path.join(SCRIPT_DIR, "index.html")
 
 session = requests.Session()
 session.headers.update({
@@ -41,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
         # Serve radar HTML at root
         if self.path in ("/", "/index.html"):
             if not os.path.exists(HTML_FILE):
-                self._text(404, "HMT_Restock_Radar_CORRECT.html not found in same folder!"); return
+                self._text(404, "index.html is missing from the server folder"); return
             with open(HTML_FILE, "rb") as f: body = f.read()
             self.send_response(200); self._cors()
             self.send_header("Content-Type","text/html; charset=utf-8")
@@ -95,7 +94,7 @@ def main():
     print("  HMT Restock Radar")
     print("=" * 50)
     print()
-    print("  Radar found ✓" if os.path.exists(HTML_FILE) else "  WARNING: HTML file not found in this folder!")
+    print("  Dashboard found" if os.path.exists(HTML_FILE) else "  WARNING: index.html is missing from the server folder")
     print()
     print("  Open your browser and go to:")
     print()
