@@ -1,17 +1,50 @@
 # HMT Restock Radar
 
-HMT Restock Radar checks the HMT Watches homepage and premium watches page for changes in availability. Keep the dashboard open and it sounds an alarm when a tracked watch comes back in stock or a newly discovered watch is already available. Click the watch image to open its listing on HMT. [HMT Watches](https://www.hmtwatches.in/) · [Premium watches](https://www.hmtwatches.in/hmt_premium_watches)
+## HMT collectors: keep an eye on restocks
 
-## Run locally
+Watching for your next HMT? **HMT Restock Radar** checks HMT Watches listings for stock changes and alerts you with a sound while the dashboard is open. Use it to spot a possible restock, then open the listing on HMT and confirm availability there.
 
-You'll need Python 3 with `pip` and `venv`, a browser, and an internet connection. Clone the repository, or download and extract the ZIP from GitHub.
+**Open source · Free to run locally · No account required**
+
+[HMT Watches](https://www.hmtwatches.in/) · [Premium watches](https://www.hmtwatches.in/hmt_premium_watches) · [Get the app](https://github.com/lolsico9t5/hmt-restock-radar)
+
+> This is an independent community project, not an official HMT service. It does not reserve or buy watches. Stock can change quickly, so always confirm on HMT.
+
+### Share with your watch group
+
+Copy this message into WhatsApp:
+
+```text
+HMT watch collectors ⌚
+
+Want to catch a restock? HMT Restock Radar checks HMT's watch listings and plays an alert when a watch appears to come back in stock.
+
+It's free and open source. You'll need a computer to run it locally; setup takes a few minutes:
+https://github.com/lolsico9t5/hmt-restock-radar
+
+Please confirm stock on HMT before ordering. This is a community tool, not an official HMT service.
+```
+
+## What it does
+
+- Checks the HMT Watches homepage and Premium Watches listing.
+- Scans immediately when you start, then repeats at your chosen interval.
+- Plays a repeating sound when a watch changes from out of stock to in stock, or when a newly found watch appears in stock.
+- Lets you search and filter the list, and open a watch listing on HMT.
+- Saves the latest inventory in your browser, so it can show saved results if a live check fails.
+
+## Run it on your computer
+
+You need Python 3, a web browser, and an internet connection. The first run installs the small `requests` dependency.
+
+Clone the repository:
 
 ```sh
 git clone https://github.com/lolsico9t5/hmt-restock-radar.git
 cd hmt-restock-radar
 ```
 
-From the project folder, run the commands for your platform.
+Start the local server:
 
 **Windows (PowerShell)**
 
@@ -29,21 +62,24 @@ python3 -m venv .venv
 .venv/bin/python hmt_proxy.py
 ```
 
-Keep the terminal open and visit [the local dashboard](http://localhost:8765). For later runs, use the last command in your platform's block. Press `Ctrl+C` in the terminal to shut down the server.
+Keep the terminal window open and visit **[http://localhost:8765](http://localhost:8765)** in your browser. To stop the server, press `Ctrl+C`. On later runs, open the project folder and run the final command for your platform again.
 
-## Start tracking
+## Start watching
 
-1. Choose a scan interval of 1, 3, 5, 10, or 30 minutes. The default is 5 minutes.
-2. Click **Start Tracking**. The first scan begins immediately and the **NEXT** countdown shows when the following scan is due. This click also enables audio for restock alerts.
-3. Use **Refresh** for an immediate check. Search by model name or select **In Stock** or **Out of Stock** to narrow the list. These controls filter the display. Alerts still cover every watch the scanner finds.
-4. When an alert appears, click a watch image to check availability on HMT. Select **Dismiss Alarm** to silence the repeating tone.
+1. Choose a check interval: 1, 3, 5, 10, or 30 minutes. The default is 5 minutes.
+2. Click **Start Tracking**. The first scan starts immediately. Starting also enables sound alerts in the browser.
+3. Keep the dashboard tab open. Use **Refresh** for an immediate scan, or search and filter the list. Filters only change what is displayed; alerts still cover all watches the scanner finds.
+4. When you hear an alert, click the watch image to open its HMT listing and check whether it is still available. Click **Dismiss Alarm** to silence the repeating sound.
+5. To change the interval, click **Stop**, select another interval, then click **Start Tracking**.
 
-Keep the tab open while monitoring. To change how often the radar checks, click **Stop**, choose the new interval, then click **Start Tracking**.
+## What to know
 
-## Understanding the results
+- The radar checks the two HMT listing pages above. It reads each product card's “out of stock” text and identifies watches by image filename. If HMT changes its page layout, scanning may stop working until the app is updated.
+- **Restocked** counts distinct watches that triggered an alert since you opened the dashboard.
+- Inventory updates are stored in this browser's local storage. A watch missing from a scan keeps its previous saved status. **Last** shows the latest scan attempt, including failed attempts.
+- If you see **live refresh failed**, the dashboard is showing saved data. Make sure the local server is running and HMT opens in your browser, then try **Refresh**. The app tries public proxy services if its local request fails.
+- The dashboard runs on your computer. It does not send WhatsApp, email, or background notifications; keep the browser tab open to hear alerts.
 
-The browser reads the product cards on the two listing pages, matches watches by image filename, and checks each card for the words “out of stock.” It compares the result with the watch's saved status. **Restocked** counts distinct watches that triggered an alert since the page was opened.
+## Project
 
-The dashboard starts with a bundled inventory and saves updates in the browser's local storage. A watch missing from a later scan keeps its last known status. The **Last** timestamp records the latest scan attempt, including failed attempts.
-
-If you see **live refresh failed**, the dashboard is showing saved data. Check that the local server is running and that HMT opens in your browser, then select **Refresh**. The dashboard tries public proxy services if its local request fails. Changes to HMT's listing layout can also prevent it from reading the product cards.
+[View the source and report an issue](https://github.com/lolsico9t5/hmt-restock-radar)
